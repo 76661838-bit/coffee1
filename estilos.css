@@ -1,0 +1,456 @@
+/* ========================================================== */
+/* ESTILOS GLOBALES / VARIABLES */
+/* ========================================================== */
+
+:root {
+    --color-text-light: #ffffff;
+    --color-text-dark: #333333;
+    --color-primary-blue: #0000ff;
+    --color-active-red: #ff0000;
+    --color-overlay: rgba(0, 0, 0, 0.6); 
+    --font-primary: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-logo: 'Times New Roman', serif;
+    --font-body: 'Georgia', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    font-family: var(--font-primary);
+    color: var(--color-text-dark);
+}
+
+/* ========================================================== */
+/* 1. PORTADA (inicio.html) */
+/* ========================================================== */
+
+.hero {
+    height: 100vh;
+    width: 100%;
+    /* 🚨 REEMPLAZA ESTO: URL de tu imagen de fondo 🚨 */
+    background-image: url('imagenes/imagen1.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-overlay);
+    z-index: -1;
+}
+
+.hero .content {
+    text-align: center;
+    padding: 20px;
+    max-width: 900px;
+    width: 100%;
+    color: var(--color-text-light);
+}
+
+.hero h1 {
+    font-size: 5rem;
+    font-weight: 300;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 40px;
+    line-height: 1.5;
+}
+
+.hero .main-nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.hero .main-nav a {
+    color: var(--color-text-light);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: opacity 0.3s;
+}
+
+.hero .main-nav a:hover {
+    opacity: 0.7;
+}
+
+/* Estilos de iconos sociales en Portada (Círculos blancos) */
+.main-social-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.main-social-links .social-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--color-text-light);
+    border-radius: 50%;
+    color: var(--color-text-light);
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.main-social-links .social-icon:hover {
+    background-color: var(--color-text-light);
+    color: var(--color-text-light); 
+}
+
+
+/* ========================================================== */
+/* 2. CABECERA FIJA Y MENÚ (Común a Blog, Galería, Videos) */
+/* ========================================================== */
+
+.fixed-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    box-shadow: 0 0px 5px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.header-content {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo {
+    font-family: var(--font-logo); 
+    font-style: italic;
+    font-size: 3rem;
+    font-weight: normal;
+    color: var(--color-text-dark);
+    margin: 10px 0 20px 0;
+}
+
+/* Menú con Íconos */
+.blog-nav {
+    margin-bottom: 10px;
+}
+
+.blog-nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 0;
+}
+
+.blog-nav a {
+    color: var(--color-primary-blue);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    padding-bottom: 5px;
+    transition: color 0.3s;
+    display: block; /* Necesario para que el padding y el borde apliquen correctamente */
+}
+
+.blog-nav a i {
+    color: var(--color-primary-blue);
+    margin-right: 5px;
+}
+
+.blog-nav a:hover {
+    color: var(--color-active-red);
+}
+
+.blog-nav li.active a,
+.blog-nav li.active a i {
+    color: var(--color-active-red);
+}
+
+.blog-nav li.active {
+    border-bottom: 2px solid var(--color-active-red); 
+}
+
+
+/* --- Contenido Principal Común (Margin para evitar superposición con fixed-header) --- */
+.blog-main-content,
+.gallery-main-content,
+.videos-main-content {
+    max-width: 900px;
+    margin: 180px auto 50px auto; 
+    padding: 0 20px;
+}
+
+/* --- Redes Sociales Footer (Común a Blog, Galería, Videos) --- */
+.social-section {
+    clear: both;
+    text-align: center;
+    margin-top: 50px;
+    padding: 30px 0;
+    border-top: 1px solid #eee;
+}
+
+.social-section p {
+    font-size: 1.1rem;
+    font-family: var(--font-body);
+    color: #444;
+    margin-bottom: 20px;
+}
+
+/* Estilos de los iconos de redes sociales (círculos negros) */
+.social-links-footer {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.social-links-footer .social-icon {
+    background-color: #000;
+    border: none; 
+    color: #fff;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.social-links-footer .social-icon:hover {
+    background-color: #555;
+    color: #fff;
+}
+
+
+/* ========================================================== */
+/* 3. BLOG (blog.html) */
+/* ========================================================== */
+
+.blog-article {
+    line-height: 1.8;
+    font-size: 1rem;
+    font-family: var(--font-body);
+}
+
+.article-header h2 {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--color-text-dark);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Imagen de Autor y float */
+.author-info {
+    float: right;
+    width: 250px; 
+    text-align: center;
+    margin: -50px 0 20px 20px;
+}
+
+.author-image {
+    /* 🚨 REEMPLAZAR URL_DE_LA_IMAGEN_DEL_AUTOR 🚨 */
+    content: url('imagenes/foto\ 1.jpg'); 
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 5px;
+    border: 1px solid #ccc;
+}
+
+.article-meta {
+    margin-bottom: 30px;
+    font-style: italic;
+    overflow: hidden; 
+    padding-right: 270px;
+}
+
+.article-body p {
+    margin-bottom: 20px;
+}
+
+.text-with-image::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.cup-image {
+    /* 🚨 REEMPLAZAR URL_IMAGEN_TAZA_CAFE_BLOG 🚨 */
+    content: url('imagenes/imagen2.jpg'); 
+    float: left;
+    width: 200px;
+    height: auto;
+    margin: 5px 20px 10px 0;
+}
+
+/* Imagen principal (Blog) */
+.featured-image {
+    margin-bottom: 40px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.main-photo {
+    /* 🚨 REEMPLAZAR URL_IMAGEN_PRINCIPAL 🚨 */
+    background-image: url('imagenes/image-asset.webp');
+    background-size: cover;
+    background-position: center;
+    height: 450px;
+}
+
+
+/* ========================================================== */
+/* 4. GALERÍA (galeria.html) */
+/* ========================================================== */
+
+.image-grid {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.gallery-item {
+    width: calc(33.33% - 14px); 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    overflow: hidden;
+    background-color: #fff;
+    border-radius: 5px;
+}
+
+.gallery-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    
+    /* Filtro inicial: escala de grises */
+    filter: grayscale(100%) brightness(1.1); 
+    
+    transition: filter 0.4s ease-in-out, transform 0.3s ease; 
+    cursor: pointer;
+}
+
+/* Hover: de gris a color */
+.gallery-item:hover .gallery-image {
+    filter: grayscale(0%) brightness(1.0); 
+    transform: scale(1.05); 
+}
+
+.image-caption {
+    font-family: var(--font-body);
+    font-style: italic;
+    padding: 10px 0;
+    font-size: 0.95rem;
+    color: #444;
+}
+
+@media (max-width: 768px) {
+    .gallery-item {
+        width: calc(50% - 10px);
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery-item {
+        width: 100%;
+    }
+}
+
+/* ========================================================== */
+/* 5. VIDEOS (videos.html) */
+/* ========================================================== */
+
+.video-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--color-text-dark);
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.video-intro {
+    font-size: 1rem;
+    color: #777;
+    text-align: center;
+    margin-bottom: 40px;
+    line-height: 1.5;
+}
+
+.video-card {
+    margin-bottom: 50px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+}
+
+.video-subtitle {
+    font-size: 1.2rem;
+    color: var(--color-text-dark);
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* Videos Responsivos (16:9) */
+.video-responsive {
+    position: relative;
+    padding-bottom: 56.25%; 
+    height: 0;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+}
+
+.video-responsive iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-description {
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.6;
+}
